@@ -13,7 +13,6 @@ namespace count_char_and_word
     public partial class frmChangeData : Form
     {
         public List<Person> Persons = new List<Person>();
-        frmDataPerson frmDataPerson = Application.OpenForms[nameof(frmDataPerson)] as frmDataPerson;
         public frmChangeData()
         {
             InitializeComponent();
@@ -56,6 +55,7 @@ namespace count_char_and_word
 
         public void FillDvg()
         {
+            frmDataPerson frmDataPerson = Application.OpenForms[nameof(frmDataPerson)] as frmDataPerson;
             if (frmDataPerson != null)
             {
                 frmDataPerson.dgvPerson.DataSource = null;
