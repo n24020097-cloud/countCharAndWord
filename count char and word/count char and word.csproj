@@ -62,6 +62,8 @@
     <Compile Include="frmDataPerson.Designer.cs">
       <DependentUpon>frmDataPerson.cs</DependentUpon>
     </Compile>
+    <Compile Include="ExtwntionMethodNationalCode.cs" />
+    <Compile Include="OperationResult.cs" />
     <Compile Include="Person.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

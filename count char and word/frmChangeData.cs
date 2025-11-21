@@ -20,37 +20,43 @@ namespace count_char_and_word
 
         private Person BuildPerson()
         {
-            Person Person = new Person();
-            Person.FirstName = txtFirsName.Text;
-            Person.LastName = txtLastName.Text;
-            Person.NationalCode = int.Parse(txtNationalCode.Text);
-            Person.Gender = txtGender.Text;
-            return Person;
+            return new Person
+            {
+                FirstName = txtFirsName.Text,
+                LastName = txtLastName.Text,
+                NationalCode = txtNationalCode.Text,
+                Gender = txtGender.Text
+            };
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            bool exists=false;
-            if (CheckNationalCode(txtNationalCode.Text, out string msg) == true)
+            Person newPerson = BuildPerson();
+            bool exists = false;
+            if (newPerson.Validate().IsSuccess)
             {
-                for (int i = 0; i < Persons.Count; i++)
+                if (txtNationalCode.Text.ValidateNationalCode().IsSuccess)
                 {
-                    if (Persons[i].NationalCode == int.Parse(txtNationalCode.Text))
+                    for (int i = 0; i < Persons.Count; i++)
                     {
-                        exists = true;
-                        MessageBox.Show("کد ملی تکراری است.");
-                        break;
+                        if (Persons[i].NationalCode ==txtNationalCode.Text)
+                        {
+                            exists = true;
+                            MessageBox.Show("کد ملی تکراری است.");
+                            break;
+                        }
+                    }
+                    if (exists==false)
+                    {
+                        Persons.Add(newPerson);
+                        FillDvg();
                     }
                 }
-                if (!exists)
-                {
-                    Person newPerson = BuildPerson();
-                    Persons.Add(newPerson);
-                    FillDvg();
-                }
+                else
+                    txtNationalCode.Text = txtNationalCode.Text.ValidateNationalCode().message;
             }
             else
-                txtNationalCode.Text = msg;
+                MessageBox.Show(newPerson.Validate().message);
         }
 
         public void FillDvg()
@@ -63,31 +69,11 @@ namespace count_char_and_word
             }
         }
 
-        bool CheckNationalCode(string nationalCode,out string msg)
-        {
-            int codeToDelete;
-            if (string.IsNullOrEmpty(nationalCode))
-            {
-                msg = "لطفا کد ملی را وارد کنید";
-                return false;
-            }
-            else if (!int.TryParse(nationalCode, out codeToDelete))
-            {
-                msg = "کد ملی معتبر وارد کنید!";
-                return false;
-            }
-            else
-            {
-                msg = "";
-                return true;
-            }
-        }
-
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            if (CheckNationalCode(txtNationalCode.Text, out string msg))
+            if (txtNationalCode.Text.ValidateNationalCode().IsSuccess)
             {
-                int codeToDelete = int.Parse(txtNationalCode.Text);
+                string codeToDelete = txtNationalCode.Text;
                 for (int i = 0; i < Persons.Count; i++)
                 {
                     if (Persons[i].NationalCode == codeToDelete)
@@ -101,7 +87,36 @@ namespace count_char_and_word
                 MessageBox.Show("شخصی با این کد ملی پیدا نشد!");
             }
             else
-                txtNationalCode.Text = msg;
+                txtNationalCode.Text = txtNationalCode.Text.ValidateNationalCode().message;
+        }
+
+        private void btnChange_Click(object sender, EventArgs e)
+        {
+            Person newPerson = BuildPerson();
+            if (newPerson.Validate().IsSuccess)
+            {
+                if (txtNationalCode.Text.ValidateNationalCode().IsSuccess)
+                {
+                    string codeToDelete = txtNationalCode.Text;
+                    for (int i = 0; i < Persons.Count; i++)
+                    {
+                        if (Persons[i].NationalCode == codeToDelete)
+                        {
+                            Persons[i].FirstName = txtFirsName.Text;
+                            Persons[i].LastName = txtLastName.Text;
+                            Persons[i].NationalCode = txtNationalCode.Text;
+                            Persons[i].Gender = txtGender.Text;
+                            FillDvg();
+                            return;
+                        }
+                    }
+                    MessageBox.Show("شخصی با این کد ملی پیدا نشد!");
+                }
+                else
+                    txtNationalCode.Text = txtNationalCode.Text.ValidateNationalCode().message;
+            }
+            else
+                MessageBox.Show(newPerson.Validate().message);
         }
     }
 }
