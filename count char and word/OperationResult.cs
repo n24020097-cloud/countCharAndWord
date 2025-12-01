@@ -8,7 +8,28 @@ namespace count_char_and_word
 {
     public class OperationResult
     {
-        public string message { get; set; }
-        public bool IsSuccess { get; set; }
+        private OperationResult()
+        {
+            
+        }
+        public string message { get; private set; }
+        public bool IsSuccess { get; private set; }
+
+        public static OperationResult Success(string msg = "")
+        {
+            return new OperationResult 
+            {
+                message = msg,
+                IsSuccess = true 
+            };
+        }
+        public static OperationResult Failed(string msg)
+        {
+            return new OperationResult
+            {
+                message = msg,
+                IsSuccess = false
+            };
+        }
     }
 }

@@ -10,113 +10,99 @@ using System.Windows.Forms;
 
 namespace count_char_and_word
 {
+
     public partial class frmChangeData : Form
     {
-        public List<Person> Persons = new List<Person>();
-        public frmChangeData()
+        frmDataPerson frmDgv;
+        public Person Person { get; set; }
+        PersonManager PersonsList;
+        public frmChangeData(frmDataPerson MainForm)
         {
             InitializeComponent();
+            PersonsList = new PersonManager();
+            frmDgv = MainForm;
         }
-
-        private Person BuildPerson()
+        private void btnSave_Click(object sender, EventArgs e)
         {
-            return new Person
-            {
-                FirstName = txtFirsName.Text,
-                LastName = txtLastName.Text,
-                NationalCode = txtNationalCode.Text,
-                Gender = txtGender.Text
-            };
-        }
+            bool isEdit = false;
 
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-            Person newPerson = BuildPerson();
+            if (Person == null)
+                Person = new Person();
+            else
+                isEdit = true;
+
+            Person.FirstName = txtFirsName.Text;
+            Person.LastName = txtLastName.Text;
+            Person.NationalCode = txtNationalCode.Text;
+            if (rbtnMale.Checked)
+                Person.Gender = Genders.Male;
+            else if (rbtnFemale.Checked)
+                Person.Gender = Genders.Female;
+            else
+                Person.Gender = Genders.Unknown;
+
             bool exists = false;
-            if (newPerson.Validate().IsSuccess)
+            if (Person.Validate().IsSuccess)
             {
                 if (txtNationalCode.Text.ValidateNationalCode().IsSuccess)
                 {
-                    for (int i = 0; i < Persons.Count; i++)
+                    if (isEdit)
+                        this.Close();
+                    else
                     {
-                        if (Persons[i].NationalCode ==txtNationalCode.Text)
+                        for (int i = 0; i < PersonsList.GetPerson().Count; i++)
                         {
-                            exists = true;
-                            MessageBox.Show("کد ملی تکراری است.");
-                            break;
+                            if (PersonsList.GetPerson()[i].NationalCode == txtNationalCode.Text)
+                            {
+                                exists = true;
+                                MessageBox.Show("کد ملی تکراری است.");
+                                break;
+                            }
                         }
-                    }
-                    if (exists==false)
-                    {
-                        Persons.Add(newPerson);
-                        FillDvg();
+                        if (exists == false)
+                        {
+                            PersonsList.AddPerson(Person);
+                            txtFirsName.Clear();
+                            txtLastName.Clear();
+                            txtNationalCode.Clear();
+                        }
                     }
                 }
                 else
-                    txtNationalCode.Text = txtNationalCode.Text.ValidateNationalCode().message;
+                {
+                    MessageBox.Show(txtNationalCode.Text.ValidateNationalCode().message);
+                    return;
+                }
+                frmDgv.FillDgv();
+                Person = null;
+
             }
             else
-                MessageBox.Show(newPerson.Validate().message);
-        }
-
-        public void FillDvg()
-        {
-            frmDataPerson frmDataPerson = Application.OpenForms[nameof(frmDataPerson)] as frmDataPerson;
-            if (frmDataPerson != null)
             {
-                frmDataPerson.dgvPerson.DataSource = null;
-                frmDataPerson.dgvPerson.DataSource = this.Persons.ToList();
+                MessageBox.Show(Person.Validate().message);
+                return;
             }
         }
-
-        private void btnRemove_Click(object sender, EventArgs e)
+        private void frmChangeData_Load(object sender, EventArgs e)
         {
-            if (txtNationalCode.Text.ValidateNationalCode().IsSuccess)
+            if (Person != null)
             {
-                string codeToDelete = txtNationalCode.Text;
-                for (int i = 0; i < Persons.Count; i++)
-                {
-                    if (Persons[i].NationalCode == codeToDelete)
-                    {
-                        Persons.RemoveAt(i);
-                        FillDvg();
-                        MessageBox.Show("شخص حذف شد!");
-                        return;
-                    }
-                }
-                MessageBox.Show("شخصی با این کد ملی پیدا نشد!");
-            }
-            else
-                txtNationalCode.Text = txtNationalCode.Text.ValidateNationalCode().message;
-        }
+                txtFirsName.Text = Person.FirstName;
+                txtLastName.Text = Person.LastName;
+                txtNationalCode.Text = Person.NationalCode;
 
-        private void btnChange_Click(object sender, EventArgs e)
-        {
-            Person newPerson = BuildPerson();
-            if (newPerson.Validate().IsSuccess)
-            {
-                if (txtNationalCode.Text.ValidateNationalCode().IsSuccess)
-                {
-                    string codeToDelete = txtNationalCode.Text;
-                    for (int i = 0; i < Persons.Count; i++)
-                    {
-                        if (Persons[i].NationalCode == codeToDelete)
-                        {
-                            Persons[i].FirstName = txtFirsName.Text;
-                            Persons[i].LastName = txtLastName.Text;
-                            Persons[i].NationalCode = txtNationalCode.Text;
-                            Persons[i].Gender = txtGender.Text;
-                            FillDvg();
-                            return;
-                        }
-                    }
-                    MessageBox.Show("شخصی با این کد ملی پیدا نشد!");
-                }
+                if (Person.Gender == Genders.Male)
+                    rbtnMale.Checked = true;
+                else if (Person.Gender == Genders.Female)
+                    rbtnFemale.Checked = true;
                 else
-                    txtNationalCode.Text = txtNationalCode.Text.ValidateNationalCode().message;
+                    rbtnUnknown.Checked = true;
             }
-            else
-                MessageBox.Show(newPerson.Validate().message);
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

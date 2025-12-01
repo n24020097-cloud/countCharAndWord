@@ -34,16 +34,18 @@
             this.lblLastName = new System.Windows.Forms.Label();
             this.txtNationalCode = new System.Windows.Forms.TextBox();
             this.lblNationalCode = new System.Windows.Forms.Label();
-            this.txtGender = new System.Windows.Forms.TextBox();
-            this.lblGender = new System.Windows.Forms.Label();
-            this.btnAdd = new System.Windows.Forms.Button();
-            this.btnRemove = new System.Windows.Forms.Button();
-            this.btnChange = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.groupBoxGender = new System.Windows.Forms.GroupBox();
+            this.rbtnMale = new System.Windows.Forms.RadioButton();
+            this.rbtnFemale = new System.Windows.Forms.RadioButton();
+            this.rbtnUnknown = new System.Windows.Forms.RadioButton();
+            this.groupBoxGender.SuspendLayout();
             this.SuspendLayout();
             // 
             // txtFirsName
             // 
-            this.txtFirsName.Location = new System.Drawing.Point(99, 54);
+            this.txtFirsName.Location = new System.Drawing.Point(39, 22);
             this.txtFirsName.Multiline = true;
             this.txtFirsName.Name = "txtFirsName";
             this.txtFirsName.Size = new System.Drawing.Size(146, 30);
@@ -52,7 +54,7 @@
             // lblName
             // 
             this.lblName.AutoSize = true;
-            this.lblName.Location = new System.Drawing.Point(251, 57);
+            this.lblName.Location = new System.Drawing.Point(191, 25);
             this.lblName.Name = "lblName";
             this.lblName.Size = new System.Drawing.Size(20, 13);
             this.lblName.TabIndex = 1;
@@ -60,16 +62,16 @@
             // 
             // txtLastName
             // 
-            this.txtLastName.Location = new System.Drawing.Point(99, 105);
+            this.txtLastName.Location = new System.Drawing.Point(39, 73);
             this.txtLastName.Multiline = true;
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.Size = new System.Drawing.Size(146, 30);
-            this.txtLastName.TabIndex = 0;
+            this.txtLastName.TabIndex = 1;
             // 
             // lblLastName
             // 
             this.lblLastName.AutoSize = true;
-            this.lblLastName.Location = new System.Drawing.Point(251, 108);
+            this.lblLastName.Location = new System.Drawing.Point(191, 76);
             this.lblLastName.Name = "lblLastName";
             this.lblLastName.Size = new System.Drawing.Size(69, 13);
             this.lblLastName.TabIndex = 1;
@@ -77,86 +79,112 @@
             // 
             // txtNationalCode
             // 
-            this.txtNationalCode.Location = new System.Drawing.Point(99, 156);
+            this.txtNationalCode.Location = new System.Drawing.Point(39, 124);
+            this.txtNationalCode.MaxLength = 10;
             this.txtNationalCode.Multiline = true;
             this.txtNationalCode.Name = "txtNationalCode";
             this.txtNationalCode.Size = new System.Drawing.Size(146, 30);
-            this.txtNationalCode.TabIndex = 0;
+            this.txtNationalCode.TabIndex = 2;
             // 
             // lblNationalCode
             // 
             this.lblNationalCode.AutoSize = true;
-            this.lblNationalCode.Location = new System.Drawing.Point(251, 162);
+            this.lblNationalCode.Location = new System.Drawing.Point(191, 130);
             this.lblNationalCode.Name = "lblNationalCode";
             this.lblNationalCode.Size = new System.Drawing.Size(40, 13);
             this.lblNationalCode.TabIndex = 1;
             this.lblNationalCode.Text = "کد ملی";
             // 
-            // txtGender
+            // btnSave
             // 
-            this.txtGender.Location = new System.Drawing.Point(99, 206);
-            this.txtGender.Multiline = true;
-            this.txtGender.Name = "txtGender";
-            this.txtGender.Size = new System.Drawing.Size(146, 30);
-            this.txtGender.TabIndex = 0;
+            this.btnSave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.btnSave.Location = new System.Drawing.Point(133, 272);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(75, 36);
+            this.btnSave.TabIndex = 3;
+            this.btnSave.Text = "ذخیره";
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
-            // lblGender
+            // btnCancel
             // 
-            this.lblGender.AutoSize = true;
-            this.lblGender.Location = new System.Drawing.Point(251, 209);
-            this.lblGender.Name = "lblGender";
-            this.lblGender.Size = new System.Drawing.Size(39, 13);
-            this.lblGender.TabIndex = 1;
-            this.lblGender.Text = "جنسیت";
+            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.ForeColor = System.Drawing.Color.Red;
+            this.btnCancel.Location = new System.Drawing.Point(52, 272);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 36);
+            this.btnCancel.TabIndex = 4;
+            this.btnCancel.Text = "انصراف";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
-            // btnAdd
+            // groupBoxGender
             // 
-            this.btnAdd.Location = new System.Drawing.Point(164, 254);
-            this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(75, 36);
-            this.btnAdd.TabIndex = 2;
-            this.btnAdd.Text = "اضافه کردن";
-            this.btnAdd.UseVisualStyleBackColor = true;
-            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+            this.groupBoxGender.Controls.Add(this.rbtnMale);
+            this.groupBoxGender.Controls.Add(this.rbtnFemale);
+            this.groupBoxGender.Controls.Add(this.rbtnUnknown);
+            this.groupBoxGender.Location = new System.Drawing.Point(63, 160);
+            this.groupBoxGender.Name = "groupBoxGender";
+            this.groupBoxGender.Size = new System.Drawing.Size(122, 95);
+            this.groupBoxGender.TabIndex = 3;
+            this.groupBoxGender.TabStop = false;
+            this.groupBoxGender.Text = "جنسیت";
             // 
-            // btnRemove
+            // rbtnMale
             // 
-            this.btnRemove.Location = new System.Drawing.Point(245, 254);
-            this.btnRemove.Name = "btnRemove";
-            this.btnRemove.Size = new System.Drawing.Size(75, 36);
-            this.btnRemove.TabIndex = 2;
-            this.btnRemove.Text = "حذف کردن";
-            this.btnRemove.UseVisualStyleBackColor = true;
-            this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
+            this.rbtnMale.AutoSize = true;
+            this.rbtnMale.Location = new System.Drawing.Point(43, 16);
+            this.rbtnMale.Name = "rbtnMale";
+            this.rbtnMale.Size = new System.Drawing.Size(39, 17);
+            this.rbtnMale.TabIndex = 0;
+            this.rbtnMale.TabStop = true;
+            this.rbtnMale.Text = "آقا";
+            this.rbtnMale.UseVisualStyleBackColor = true;
             // 
-            // btnChange
+            // rbtnFemale
             // 
-            this.btnChange.Location = new System.Drawing.Point(83, 254);
-            this.btnChange.Name = "btnChange";
-            this.btnChange.Size = new System.Drawing.Size(75, 36);
-            this.btnChange.TabIndex = 2;
-            this.btnChange.Text = "ویرایش";
-            this.btnChange.UseVisualStyleBackColor = true;
-            this.btnChange.Click += new System.EventHandler(this.btnChange_Click);
+            this.rbtnFemale.AutoSize = true;
+            this.rbtnFemale.Location = new System.Drawing.Point(37, 39);
+            this.rbtnFemale.Name = "rbtnFemale";
+            this.rbtnFemale.Size = new System.Drawing.Size(45, 17);
+            this.rbtnFemale.TabIndex = 1;
+            this.rbtnFemale.TabStop = true;
+            this.rbtnFemale.Text = "خانم";
+            this.rbtnFemale.UseVisualStyleBackColor = true;
+            // 
+            // rbtnUnknown
+            // 
+            this.rbtnUnknown.AutoSize = true;
+            this.rbtnUnknown.Location = new System.Drawing.Point(17, 62);
+            this.rbtnUnknown.Name = "rbtnUnknown";
+            this.rbtnUnknown.Size = new System.Drawing.Size(65, 17);
+            this.rbtnUnknown.TabIndex = 2;
+            this.rbtnUnknown.TabStop = true;
+            this.rbtnUnknown.Text = "نامشخص";
+            this.rbtnUnknown.UseVisualStyleBackColor = true;
             // 
             // frmChangeData
             // 
+            this.AcceptButton = this.btnSave;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(394, 336);
-            this.Controls.Add(this.btnRemove);
-            this.Controls.Add(this.btnChange);
-            this.Controls.Add(this.btnAdd);
-            this.Controls.Add(this.lblGender);
+            this.CancelButton = this.btnCancel;
+            this.ClientSize = new System.Drawing.Size(307, 336);
+            this.Controls.Add(this.groupBoxGender);
+            this.Controls.Add(this.btnCancel);
+            this.Controls.Add(this.btnSave);
             this.Controls.Add(this.lblNationalCode);
             this.Controls.Add(this.lblLastName);
             this.Controls.Add(this.lblName);
-            this.Controls.Add(this.txtGender);
             this.Controls.Add(this.txtNationalCode);
             this.Controls.Add(this.txtLastName);
             this.Controls.Add(this.txtFirsName);
             this.Name = "frmChangeData";
+            this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.Text = "frmChangeData";
+            this.Load += new System.EventHandler(this.frmChangeData_Load);
+            this.groupBoxGender.ResumeLayout(false);
+            this.groupBoxGender.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -170,10 +198,11 @@
         private System.Windows.Forms.Label lblLastName;
         private System.Windows.Forms.TextBox txtNationalCode;
         private System.Windows.Forms.Label lblNationalCode;
-        private System.Windows.Forms.TextBox txtGender;
-        private System.Windows.Forms.Label lblGender;
-        private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnRemove;
-        private System.Windows.Forms.Button btnChange;
+        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.GroupBox groupBoxGender;
+        private System.Windows.Forms.RadioButton rbtnMale;
+        private System.Windows.Forms.RadioButton rbtnFemale;
+        private System.Windows.Forms.RadioButton rbtnUnknown;
     }
 }

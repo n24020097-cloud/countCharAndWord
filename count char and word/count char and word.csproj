@@ -63,8 +63,11 @@
       <DependentUpon>frmDataPerson.cs</DependentUpon>
     </Compile>
     <Compile Include="ExtwntionMethodNationalCode.cs" />
+    <Compile Include="Genders.cs" />
+    <Compile Include="MessageBoxHelper.cs" />
     <Compile Include="OperationResult.cs" />
     <Compile Include="Person.cs" />
+    <Compile Include="PersonManager.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">

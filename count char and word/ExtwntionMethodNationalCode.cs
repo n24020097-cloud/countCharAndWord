@@ -10,18 +10,12 @@ namespace count_char_and_word
     {
         public static OperationResult ValidateNationalCode(this string txt)
         {
-            var valid = new OperationResult();
-            valid.IsSuccess=true;
             if (string.IsNullOrEmpty(txt))
+                return OperationResult.Failed("لطفا کد ملی را وارد کنید");
+            else if (txt.Length < 10 && txt.Length > 0)
+                return OperationResult.Failed("کد ملی نامعتبر است");
+            else
             {
-                valid.IsSuccess = false;
-                valid.message = "لطفا کد ملی را وارد کنید";
-            }
-            else if (txt.Length!=10)
-            {
-                valid.IsSuccess = false;
-                valid.message = "کد ملی نامعتبر است";
-            }
                 switch (txt)
                 {
                     case "1111111111":
@@ -33,11 +27,10 @@ namespace count_char_and_word
                     case "8888888888":
                     case "9999999999":
                     case "0000000000":
-                        valid.IsSuccess = false;
-                        valid.message = "کد ملی نا معتبر است";
-                        break;
+                        return OperationResult.Failed("کد ملی نا معتبر است");
                 }
-            return valid;
+            }
+            return OperationResult.Success();
         }
     }
 }

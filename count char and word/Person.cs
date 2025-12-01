@@ -11,23 +11,35 @@ namespace count_char_and_word
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string NationalCode { get; set; }
-        public string Gender {  get; set; }
-
+        public Genders Gender { get; set; }
+        public string GenderText
+        {
+            get
+            {
+                switch (Gender)
+                {
+                    case Genders.Male:
+                        return "آقا";
+                    case Genders.Female:
+                        return "خانم";
+                    default:
+                        return "نامشخص";
+                }
+            }
+        }
+        public string FullName { get
+            {
+                return FirstName+" "+LastName;
+            }
+        }
         public OperationResult Validate()
         {
-            var valid = new OperationResult();
-            valid.IsSuccess = true;
-            if (string.IsNullOrEmpty(FirstName) || string.IsNullOrEmpty(LastName) || string.IsNullOrEmpty(Gender))
-            {
-                valid.IsSuccess = false;
-                valid.message = "لطفا تمام تکست باکس هارو پر کنید";
-            }
-            else if (FirstName.Length<3 || LastName.Length<3)
-            {
-                valid.IsSuccess = false;
-                valid.message = "نام و نام خانوادگی باید بیشتر از سه رقم باشد";
-            }
-            return valid;
+            if (string.IsNullOrEmpty(FirstName) || string.IsNullOrEmpty(LastName))
+                return OperationResult.Failed("لطفا تمام تکست باکس هارو پر کنید");
+            else if (FirstName.Length < 3 || LastName.Length < 3)
+                return OperationResult.Failed("نام و نام خانوادگی باید بیشتر از سه رقم باشد");
+            else
+                return OperationResult.Success();
         }
     }
 }
