@@ -27,19 +27,11 @@ namespace count_char_and_word
                 }
             }
         }
-        public string FullName { get
+        public virtual string FullName { get
             {
                 return FirstName+" "+LastName;
             }
         }
-        public OperationResult Validate()
-        {
-            if (string.IsNullOrEmpty(FirstName) || string.IsNullOrEmpty(LastName))
-                return OperationResult.Failed("لطفا تمام تکست باکس هارو پر کنید");
-            else if (FirstName.Length < 3 || LastName.Length < 3)
-                return OperationResult.Failed("نام و نام خانوادگی باید بیشتر از سه رقم باشد");
-            else
-                return OperationResult.Success();
-        }
+        
     }
 }

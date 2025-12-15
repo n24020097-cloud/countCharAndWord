@@ -16,7 +16,7 @@ namespace count_char_and_word
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmDataPerson());
+            Application.Run(new MainForm());
         }
     }
 }

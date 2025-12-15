@@ -12,14 +12,14 @@ namespace count_char_and_word
         {
             
         }
-        public string message { get; private set; }
+        public string Message { get; private set; }
         public bool IsSuccess { get; private set; }
 
         public static OperationResult Success(string msg = "")
         {
             return new OperationResult 
             {
-                message = msg,
+                Message = msg,
                 IsSuccess = true 
             };
         }
@@ -27,7 +27,7 @@ namespace count_char_and_word
         {
             return new OperationResult
             {
-                message = msg,
+                Message = msg,
                 IsSuccess = false
             };
         }
