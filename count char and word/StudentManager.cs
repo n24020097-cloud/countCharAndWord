@@ -9,35 +9,42 @@ namespace count_char_and_word
 {
     public class StudentManager
     {
-        private static List<Student> Student;
+        private static List<Student> Students;
         public StudentManager()
         {
-            if (Student == null)
-                Student = new List<Student>();
+            if (Students == null)
+                Students = new List<Student>();
 
         }
         public IReadOnlyList<Student> GetPerson()
         {
-            return Student;
+            return Students;
         }
-        public void RemovePerson(Student p)
+        public string RemovePerson(Student p)
         {
-            Student.Remove(p);
-            MessageBox.Show($"{p.FullName} حذف شد.");
+            Students.Remove(p);
+            return $"{p.FullName} حذف شد.";
         }
         public void AddPerson(Student p)
         {
-            Student.Add(p);
+            Students.Add(p);
         }
 
-        public OperationResult IsRepetitive(Student p)
+        public OperationResult IsDuplicate(Student p)
         {
-            foreach (Student Student in Student)
+            try
             {
-                if (p.Equals(Student))
-                    return OperationResult.Success("کد ملی یا کد دانش آموزی تکراری است");
+                foreach (var Student in Students)
+                {
+                    if (p.Equals(Student))
+                        return OperationResult.Success("کد ملی یا کد دانش آموزی تکراری است",true);
+                }
+                return OperationResult.Success(null,false);
             }
-            return OperationResult.Failed("");
+            catch
+            {
+                return OperationResult.Failed("خطا رخ داده");
+            }
         }
         
 

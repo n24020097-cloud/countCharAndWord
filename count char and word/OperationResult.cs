@@ -14,13 +14,15 @@ namespace count_char_and_word
         }
         public string Message { get; private set; }
         public bool IsSuccess { get; private set; }
+        public bool Data { get; set; }
 
-        public static OperationResult Success(string msg = "")
+        public static OperationResult Success(string msg = "", bool Data=false)
         {
             return new OperationResult 
             {
                 Message = msg,
-                IsSuccess = true 
+                IsSuccess = true ,
+                Data = Data
             };
         }
         public static OperationResult Failed(string msg)
@@ -28,7 +30,7 @@ namespace count_char_and_word
             return new OperationResult
             {
                 Message = msg,
-                IsSuccess = false
+                IsSuccess = false,
             };
         }
     }

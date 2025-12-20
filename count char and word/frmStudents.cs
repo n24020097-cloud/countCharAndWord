@@ -54,7 +54,7 @@ namespace count_char_and_word
 
                 if (student != null)
                 {
-                    StudentManager.RemovePerson(student);
+                    MessageBox.Show(StudentManager.RemovePerson(student));
                     FillDgv();
                 }
             }
@@ -67,10 +67,8 @@ namespace count_char_and_word
                     Student = student
                 };
 
-                if (frmNewPerson.ShowDialog() == DialogResult.OK)
-                {
-                    FillDgv();
-                }
+                frmNewPerson.Show();
+                
             }
         }
     }

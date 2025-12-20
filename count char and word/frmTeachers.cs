@@ -53,7 +53,7 @@ namespace count_char_and_word
 
                 if (Teacher != null)
                 {
-                    TeacherManager.RemovePerson(Teacher);
+                    MessageBox.Show(TeacherManager.RemovePerson(Teacher));
                     FillDgv();
                 }
             }

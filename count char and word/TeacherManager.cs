@@ -9,37 +9,44 @@ namespace count_char_and_word
 {
     internal class TeacherManager
     {
-        private static List<Teacher> Teacher;
+        private static List<Teacher> Teachers;
         public TeacherManager()
         {
-            if (Teacher == null)
-                Teacher = new List<Teacher>();
+            if (Teachers == null)
+                Teachers = new List<Teacher>();
 
         }
         public IReadOnlyList<Teacher> GetPerson()
         {
-            return Teacher;
+            return Teachers;
         }
-        public void RemovePerson(Teacher p)
+        public string RemovePerson(Teacher p)
         {
-            Teacher.Remove(p);
-            MessageBox.Show($"{p.FullName} حذف شد.");
+            Teachers.Remove(p);
+            return $"{p.FullName} حذف شد.";
         }
         public void AddPerson(Teacher p)
         {
-            Teacher.Add(p);
+            Teachers.Add(p);
         }
 
-        public OperationResult IsRepetitive(Teacher p)
+        public OperationResult IsDuplicate(Teacher p)
         {
-            foreach (Teacher Teacher in Teacher)
+            try
             {
-                if (p.NationalCode == Teacher.NationalCode)
-                    return OperationResult.Success("کد ملی تکراری است");
-                else if (p.PhoneNumber == Teacher.PhoneNumber)
-                    return OperationResult.Success("تلفن همراه تکراری است");
+                foreach (var Teacher in Teachers)
+                {
+                    if (p.NationalCode == Teacher.NationalCode)
+                        return OperationResult.Success("کد ملی تکراری است",true);
+                    else if (p.PhoneNumber == Teacher.PhoneNumber)
+                        return OperationResult.Success("تلفن همراه تکراری است",true);
+                }
+                return OperationResult.Success(null,false);
             }
-            return OperationResult.Failed("");
+            catch 
+            { 
+                return OperationResult.Failed("خطا رخ داده");
+            }
         }
 
     }

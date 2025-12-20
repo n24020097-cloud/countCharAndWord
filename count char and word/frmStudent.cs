@@ -27,22 +27,30 @@ namespace count_char_and_word
         private bool SaveStudent()
         {
             bool isEdit = _mode == FormMode.Edit;
-            if (!isEdit)
+
+            if (!isEdit && Student == null)
                 Student = new Student();
+
             FillStudentFromForm();
 
             if (!ValidateStudent())
                 return false;
-            var isRepetitive = StudentManager.IsRepetitive(Student);
-            if (!isEdit && isRepetitive.IsSuccess)
+
+            if (isEdit)
+                StudentManager.RemovePerson(Student);
+
+            var isDuplicate = StudentManager.IsDuplicate(Student);
+            if (isDuplicate.Data)
             {
-                MessageBox.Show(isRepetitive.Message);
+                MessageBox.Show(isDuplicate.Message);
+
+                if (isEdit)
+                    StudentManager.AddPerson(Student);
+
                 return false;
             }
 
-            if (!isEdit)
-                StudentManager.AddPerson(Student);
-
+            StudentManager.AddPerson(Student);
             Student = null;
             return true;
         }
