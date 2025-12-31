@@ -14,7 +14,6 @@ namespace count_char_and_word
         {
             if (Students == null)
                 Students = new List<Student>();
-
         }
         public IReadOnlyList<Student> GetPerson()
         {
@@ -30,20 +29,20 @@ namespace count_char_and_word
             Students.Add(p);
         }
 
-        public OperationResult IsDuplicate(Student p)
+        public OperationResult<bool> IsDuplicate(Student p)
         {
             try
             {
                 foreach (var Student in Students)
                 {
                     if (p.Equals(Student))
-                        return OperationResult.Success("کد ملی یا کد دانش آموزی تکراری است",true);
+                        return OperationResult<bool>.Success(Messages.Duplicate,true);
                 }
-                return OperationResult.Success(null,false);
+                return OperationResult<bool>.Success(null,false);
             }
             catch
             {
-                return OperationResult.Failed("خطا رخ داده");
+                return OperationResult<bool>.Failed(Messages.Error);
             }
         }
         

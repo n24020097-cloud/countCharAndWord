@@ -10,10 +10,8 @@ namespace count_char_and_word
     {
         public static OperationResult ValidateNationalCode(this string txt)
         {
-            if (string.IsNullOrEmpty(txt))
-                return OperationResult.Failed("لطفا کد ملی را وارد کنید");
-            else if (txt.Length < 10 && txt.Length > 0)
-                return OperationResult.Failed("کد ملی نامعتبر است");
+            if (txt.Length < 10 && txt.Length > 0)
+                return OperationResult.Failed(Messages.IsntNationalCode);
             else
             {
                 switch (txt)
@@ -27,7 +25,7 @@ namespace count_char_and_word
                     case "8888888888":
                     case "9999999999":
                     case "0000000000":
-                        return OperationResult.Failed("کد ملی نا معتبر است");
+                        return OperationResult.Failed(Messages.IsntNationalCode);
                 }
             }
             return OperationResult.Success();

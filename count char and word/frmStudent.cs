@@ -103,14 +103,14 @@ namespace count_char_and_word
             Student.FirstName = txtFirsName.Text;
             Student.LastName = txtLastName.Text;
             Student.StudentCode = txtStudentCode.Text;
-            if (!int.TryParse(txtGrade.Text, out int grade))
-                return;
-            Student.Grade = grade;
             Student.NationalCode = txtNationalCode.Text;
             Student.Gender =
                 rbtnMale.Checked ? Genders.Male :
                 rbtnFemale.Checked ? Genders.Female :
                 Genders.Unknown;
+            if (!int.TryParse(txtGrade.Text, out int grade))
+                return;
+            Student.Grade = grade;
         }
         private void FillTxt()
         {

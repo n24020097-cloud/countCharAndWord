@@ -38,6 +38,7 @@ namespace count_char_and_word
         private void frmDataStudent_Load(object sender, EventArgs e)
         {
             FillDgv();
+            dgvStudent.BuildColumns<Student>();
         }
 
         private void dgvStudent_CellContentClick_1(object sender, DataGridViewCellEventArgs e)

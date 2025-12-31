@@ -30,22 +30,22 @@ namespace count_char_and_word
             Teachers.Add(p);
         }
 
-        public OperationResult IsDuplicate(Teacher p)
+        public OperationResult<bool> IsDuplicate(Teacher p)
         {
             try
             {
                 foreach (var Teacher in Teachers)
                 {
                     if (p.NationalCode == Teacher.NationalCode)
-                        return OperationResult.Success("کد ملی تکراری است",true);
+                        return OperationResult<bool>.Success(Messages.DuplicateNationalCode,true);
                     else if (p.PhoneNumber == Teacher.PhoneNumber)
-                        return OperationResult.Success("تلفن همراه تکراری است",true);
+                        return OperationResult<bool>.Success(Messages.DuplicatePhoneNumber,true);
                 }
-                return OperationResult.Success(null,false);
+                return OperationResult<bool>.Success(null,false);
             }
             catch 
             { 
-                return OperationResult.Failed("خطا رخ داده");
+                return OperationResult<bool>.Failed(Messages.Error);
             }
         }
 

@@ -31,17 +31,8 @@
             this.dgvTeacher = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnAdd = new System.Windows.Forms.Button();
-            this.FirstName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.FieldOfStudy = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.delete = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.PhoneNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Address = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.edit = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.Gender = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.FullName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.LastName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.GenderText = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.NationalCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.delete = new System.Windows.Forms.DataGridViewButtonColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTeacher)).BeginInit();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -50,17 +41,8 @@
             // 
             this.dgvTeacher.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvTeacher.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.FirstName,
-            this.FieldOfStudy,
-            this.delete,
-            this.PhoneNumber,
-            this.Address,
             this.edit,
-            this.Gender,
-            this.FullName,
-            this.LastName,
-            this.GenderText,
-            this.NationalCode});
+            this.delete});
             this.dgvTeacher.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvTeacher.Location = new System.Drawing.Point(0, 100);
             this.dgvTeacher.Name = "dgvTeacher";
@@ -88,71 +70,17 @@
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
-            // FirstName
+            // edit
             // 
-            this.FirstName.DataPropertyName = "FirstName";
-            this.FirstName.HeaderText = "نام";
-            this.FirstName.Name = "FirstName";
-            // 
-            // FieldOfStudy
-            // 
-            this.FieldOfStudy.DataPropertyName = "FieldOfStudy";
-            this.FieldOfStudy.HeaderText = "رشته";
-            this.FieldOfStudy.Name = "FieldOfStudy";
+            this.edit.HeaderText = "ویرایش";
+            this.edit.Name = "edit";
+            this.edit.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.edit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             // 
             // delete
             // 
             this.delete.HeaderText = "حذف";
             this.delete.Name = "delete";
-            // 
-            // PhoneNumber
-            // 
-            this.PhoneNumber.DataPropertyName = "PhoneNumber";
-            this.PhoneNumber.HeaderText = "موبایل";
-            this.PhoneNumber.Name = "PhoneNumber";
-            // 
-            // Address
-            // 
-            this.Address.DataPropertyName = "Address";
-            this.Address.HeaderText = "آدرس";
-            this.Address.Name = "Address";
-            // 
-            // edit
-            // 
-            this.edit.HeaderText = "ویرایش";
-            this.edit.Name = "edit";
-            // 
-            // Gender
-            // 
-            this.Gender.DataPropertyName = "Gender";
-            this.Gender.HeaderText = "جنسیت";
-            this.Gender.Name = "Gender";
-            this.Gender.Visible = false;
-            // 
-            // FullName
-            // 
-            this.FullName.DataPropertyName = "FullName";
-            this.FullName.HeaderText = "نام کامل";
-            this.FullName.Name = "FullName";
-            this.FullName.Visible = false;
-            // 
-            // LastName
-            // 
-            this.LastName.DataPropertyName = "LastName";
-            this.LastName.HeaderText = "نام خانوادگی";
-            this.LastName.Name = "LastName";
-            // 
-            // GenderText
-            // 
-            this.GenderText.DataPropertyName = "GenderText";
-            this.GenderText.HeaderText = "جنسیت";
-            this.GenderText.Name = "GenderText";
-            // 
-            // NationalCode
-            // 
-            this.NationalCode.DataPropertyName = "NationalCode";
-            this.NationalCode.HeaderText = "کد ملی";
-            this.NationalCode.Name = "NationalCode";
             // 
             // frmTeachers
             // 
@@ -164,6 +92,7 @@
             this.Name = "frmTeachers";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.Text = "frmDataTeacher";
+            this.Load += new System.EventHandler(this.frmDataPerson_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvTeacher)).EndInit();
             this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -175,16 +104,7 @@
         private System.Windows.Forms.DataGridView dgvTeacher;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.DataGridViewTextBoxColumn FirstName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn FieldOfStudy;
-        private System.Windows.Forms.DataGridViewButtonColumn delete;
-        private System.Windows.Forms.DataGridViewTextBoxColumn PhoneNumber;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Address;
         private System.Windows.Forms.DataGridViewButtonColumn edit;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Gender;
-        private System.Windows.Forms.DataGridViewTextBoxColumn FullName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn LastName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn GenderText;
-        private System.Windows.Forms.DataGridViewTextBoxColumn NationalCode;
+        private System.Windows.Forms.DataGridViewButtonColumn delete;
     }
 }
