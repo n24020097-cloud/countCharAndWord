@@ -13,43 +13,37 @@ namespace count_char_and_word
     public partial class frmTeacher : Form
     {
         public Teacher Teacher { get; set; }
-        TeacherManager TeacherManager;
-        private FormMode _mode;
+        int idForEdit;
         Action _action;
-        public frmTeacher(FormMode frmMode, Action action)
+        IDataSourceOperation<Teacher> _dataSourceOperation;
+        public frmTeacher(Action action , int id)
         {
             InitializeComponent();
-            TeacherManager = new TeacherManager();
-            _action = action;
-            _mode = frmMode;
+            _action =action;
+            idForEdit =id;
+            StaticData.SelectedEntity = EntityType.Teacher;
+            _dataSourceOperation = DataSourceFactory.CreateInstance<Teacher>();
         }
         private bool SaveTeacher()
         {
-            bool isEdit = _mode == FormMode.Edit;
+            if(idForEdit<=0)
+                Teacher=new Teacher();
 
-            if (!isEdit && Teacher == null)
-                Teacher = new Teacher();
-
-            FillStudentFromForm();
+            FillTeacherFromForm();
 
             if (!ValidateTeacher())
                 return false;
 
-            if (isEdit)
-                TeacherManager.RemovePerson(Teacher);
-
-            var isDuplicate = TeacherManager.IsDuplicate(Teacher);
+            var isDuplicate = _dataSourceOperation.IsDuplicate(Teacher,idForEdit);
             if (isDuplicate.Data)
             {
                 MessageBox.Show(isDuplicate.Message);
-
-                if (isEdit)
-                    TeacherManager.AddPerson(Teacher);
-
                 return false;
             }
-
-            TeacherManager.AddPerson(Teacher);
+            if (idForEdit > 0)
+                _dataSourceOperation.Update(Teacher);
+            else
+                _dataSourceOperation.Insert(Teacher);
             Teacher = null;
             return true;
         }
@@ -83,28 +77,27 @@ namespace count_char_and_word
 
         private void ClearTextBoxes(Control parent)
         {
-            foreach (Control c in parent.Controls)
-            {
-                if (c is TextBox txt)
-                    txt.Clear();
-                else
-                    ClearTextBoxes(c);
-            }
+            this.Controls.OfType<TextBox>().ToList().ForEach(txt => txt.Text = "");
         }
         private void frmChangeData_Load(object sender, EventArgs e)
         {
-            btnSave.Visible = _mode == FormMode.Add;
+            btnSave.Visible = idForEdit>0?false:true;
             btnSaveAndBack.Visible = true;
-            FillTxt();
+            if (idForEdit > 0)
+            {
+                Teacher = _dataSourceOperation.GetRow(idForEdit).Data;
+                FillTxt();
+            }
         }
-        private void FillStudentFromForm()
+        private void FillTeacherFromForm()
         {
             Teacher.FirstName = txtFirsName.Text;
             Teacher.LastName = txtLastName.Text;
-            Teacher.PhoneNumber = txtPhoneNumber.Text;
+            Teacher.Mobile = txtPhoneNumber.Text;
             Teacher.FieldOfStudy = txtFieldOfStudy.Text;
             Teacher.NationalCode = txtNationalCode.Text;
             Teacher.Address = txtAddress.Text;
+            Teacher.Id = idForEdit > 0 ? idForEdit : 0;
             Teacher.Gender =
                 rbtnMale.Checked ? Genders.Male :
                 rbtnFemale.Checked ? Genders.Female :
@@ -112,18 +105,15 @@ namespace count_char_and_word
         }
         private void FillTxt()
         {
-            if (Teacher == null)
-                return;
-            txtFirsName.Text = Teacher.FirstName;
+            txtFirsName.Text =Teacher.FirstName;
             txtLastName.Text = Teacher.LastName;
             txtNationalCode.Text = Teacher.NationalCode;
-            txtPhoneNumber.Text = Teacher.PhoneNumber;
+            txtPhoneNumber.Text = Teacher.Mobile;
             txtFieldOfStudy.Text = Teacher.FieldOfStudy;
             txtAddress.Text = Teacher.Address;
-
-            if (Teacher.Gender == Genders.Male)
+            if (Teacher.GenderText() == "آقا")
                 rbtnMale.Checked = true;
-            else if (Teacher.Gender == Genders.Female)
+            else if (Teacher.GenderText() == "خانم")
                 rbtnFemale.Checked = true;
             else
                 rbtnUnknown.Checked = true;

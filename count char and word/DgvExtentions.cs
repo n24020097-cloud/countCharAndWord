@@ -24,6 +24,11 @@ namespace count_char_and_word
                 Name = "edit",
                 HeaderText = "ویرایش"
             });
+            dgv.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "row",
+                HeaderText = "ردیف"
+            });
             foreach (var property in properties)
             {
                 var attr=property.GetCustomAttribute<DgvDisplayNameAttribute>(true);

@@ -20,11 +20,14 @@ namespace count_char_and_word
         [DgvDisplayName("کدملی")]
         public string NationalCode { get; set; }
         public Genders Gender { get; set; }
+        public DateTime? CreationTime { get; set; }
+        public bool IsDeleted { get; set; }
+        public DateTime? DeletedTime { get; set; }
+        [DgvDisplayName("StudentId")]
+        public int Id { get; set; }
         [DgvDisplayName("جنسیت")]
-        public string GenderText
+        public string GenderText()
         {
-            get
-            {
                 switch (Gender)
                 {
                     case Genders.Male:
@@ -34,7 +37,6 @@ namespace count_char_and_word
                     default:
                         return "نامشخص";
                 }
-            }
         }
         public virtual string FullName { get
             {

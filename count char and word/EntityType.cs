@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace count_char_and_word
 {
-    public enum FormMode
+    enum EntityType
     {
-        Edit,
-        Add
+        Student,
+        Teacher
     }
 }

@@ -14,43 +14,51 @@ namespace count_char_and_word
     public partial class frmStudent : Form
     {
         public Student Student { get; set; }
-        StudentManager StudentManager;
-        private FormMode _mode;
+        IDataSourceOperation<Student> _dataSourceOperation;
+        int idForEdit;
         Action _action;
-        public frmStudent(FormMode frmMode,Action action)
+        
+        public frmStudent(Action action ,int id)
         {
             InitializeComponent();
-            StudentManager = new StudentManager();
+            StaticData.SelectedEntity = EntityType.Student;
+            _dataSourceOperation =DataSourceFactory.CreateInstance<Student>();
             _action = action;
-            _mode = frmMode;
+            idForEdit = id;
+        }
+        private void frmChangeData_Load(object sender, EventArgs e)
+        {
+            btnSave.Visible = idForEdit>0?false:true;
+            btnSaveAndBack.Visible = true;
+
+            if (idForEdit > 0)
+            {
+                Student = _dataSourceOperation.GetRow(idForEdit).Data;
+                FillTxt();
+            }
         }
         private bool SaveStudent()
         {
-            bool isEdit = _mode == FormMode.Edit;
-
-            if (!isEdit && Student == null)
-                Student = new Student();
-
+            if(idForEdit<=0)
+                Student=new Student();
             FillStudentFromForm();
 
             if (!ValidateStudent())
                 return false;
 
-            if (isEdit)
-                StudentManager.RemovePerson(Student);
-
-            var isDuplicate = StudentManager.IsDuplicate(Student);
+            var isDuplicate = _dataSourceOperation.IsDuplicate(Student,idForEdit);
             if (isDuplicate.Data)
             {
                 MessageBox.Show(isDuplicate.Message);
-
-                if (isEdit)
-                    StudentManager.AddPerson(Student);
-
                 return false;
             }
 
-            StudentManager.AddPerson(Student);
+            if (idForEdit > 0)
+                _dataSourceOperation.Update(Student);
+            else
+                _dataSourceOperation.Insert(Student);
+
+            
             Student = null;
             return true;
         }
@@ -84,19 +92,7 @@ namespace count_char_and_word
 
         private void ClearTextBoxes(Control parent)
         {
-            foreach (Control c in parent.Controls)
-            {
-                if (c is TextBox txt)
-                    txt.Clear();
-                else
-                    ClearTextBoxes(c); 
-            }
-        }
-        private void frmChangeData_Load(object sender, EventArgs e)
-        {
-            btnSave.Visible = _mode == FormMode.Add;
-            btnSaveAndBack.Visible = true;
-            FillTxt();
+            this.Controls.OfType<TextBox>().ToList().ForEach(txt => txt.Text = "");
         }
         private void FillStudentFromForm()
         {
@@ -104,6 +100,7 @@ namespace count_char_and_word
             Student.LastName = txtLastName.Text;
             Student.StudentCode = txtStudentCode.Text;
             Student.NationalCode = txtNationalCode.Text;
+            Student.Id = idForEdit > 0 ? idForEdit : 0;
             Student.Gender =
                 rbtnMale.Checked ? Genders.Male :
                 rbtnFemale.Checked ? Genders.Female :
@@ -111,23 +108,23 @@ namespace count_char_and_word
             if (!int.TryParse(txtGrade.Text, out int grade))
                 return;
             Student.Grade = grade;
+            
         }
         private void FillTxt()
         {
-            if (Student == null)
-                return;
             txtFirsName.Text = Student.FirstName;
             txtLastName.Text = Student.LastName;
             txtNationalCode.Text = Student.NationalCode;
             txtStudentCode.Text = Student.StudentCode;
             txtGrade.Text = Student.Grade.ToString();
 
-            if (Student.Gender == Genders.Male)
+            if (Student.GenderText() == "آقا")
                 rbtnMale.Checked = true;
-            else if (Student.Gender == Genders.Female)
+            else if (Student.GenderText() == "خانم")
                 rbtnFemale.Checked = true;
             else
                 rbtnUnknown.Checked = true;
+            
         }
         private void btnCancel_Click(object sender, EventArgs e)
         {

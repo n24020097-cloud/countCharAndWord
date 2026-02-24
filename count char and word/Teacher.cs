@@ -12,7 +12,7 @@ namespace count_char_and_word
     {
         [Required(ErrorMessage =Messages.EnterPhoneNumber)]
         [DgvDisplayName("شماره موبایل")]
-        public string PhoneNumber { get; set; }
+        public string Mobile { get; set; }
         [DgvDisplayName("آدرس")]
         public string Address { get; set; }
         [DgvDisplayName("رشته")]

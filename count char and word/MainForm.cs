@@ -16,7 +16,6 @@ namespace count_char_and_word
         {
             InitializeComponent();
         }
-
         private void button1_Click(object sender, EventArgs e)
         {
             frmStudents student = new frmStudents();
@@ -27,6 +26,18 @@ namespace count_char_and_word
         {
             frmTeachers teachers = new frmTeachers();
             teachers.Show();
+        }
+
+        private void rdoList_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rdoList.Checked)
+                StaticData.SelectedDataSource = DataSources.List;
+        }
+
+        private void rdoDb_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rdoDb.Checked)
+                StaticData.SelectedDataSource = DataSources.Sql;
         }
     }
 }

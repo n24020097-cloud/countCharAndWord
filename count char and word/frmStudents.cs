@@ -12,26 +12,24 @@ namespace count_char_and_word
 {
     public partial class frmStudents : Form
     {
-        StudentManager StudentManager;
+        IDataSourceOperation<Student> _dataSourceOperation;
         public frmStudents()
         {
             InitializeComponent();
-            if(StudentManager == null)
-                StudentManager = new StudentManager();
+            StaticData.SelectedEntity = EntityType.Student;
+            _dataSourceOperation =DataSourceFactory.CreateInstance<Student>();
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            frmStudent frmChangeData = new frmStudent(FormMode.Add,FillDgv)
-            {
-                Text = "ثبت"
-            };
+            frmStudent frmChangeData = new frmStudent(FillDgv,-1);
             frmChangeData.Show();
 
         }
         public void FillDgv()
         {
-            dgvStudent.DataSource = StudentManager.GetPerson().ToList();
+            string search = txtSearch.Text;
+            dgvStudent.DataSource = _dataSourceOperation.Select(search);
         }
 
 
@@ -45,32 +43,31 @@ namespace count_char_and_word
         {
             if (e.RowIndex < 0)
                 return;
-            var student = dgvStudent.Rows[e.RowIndex].DataBoundItem as Student;
-
+            var id = (int)dgvStudent.Rows[e.RowIndex].Cells["id"].Value;
             if (e.ColumnIndex == dgvStudent.Columns[delete.Name].Index)
             {
-                var result = MessageBoxHelper.Question($"آیا مطمئنی میخوای {student.FullName} رو حذف کنی؟");
+                var result = MessageBoxHelper.Question($"آیا مطمئنی میخوای رو حذف کنی؟");
                 if (result == DialogResult.No)
                     return;
-
-                if (student != null)
-                {
-                    MessageBox.Show(StudentManager.RemovePerson(student));
-                    FillDgv();
-                }
+                _dataSourceOperation.Delete(id);
+                FillDgv();
             }
 
             else if (e.ColumnIndex == dgvStudent.Columns[edit.Name].Index)
             {
-                var frmNewPerson = new frmStudent(FormMode.Edit,FillDgv)
-                {
-                    Text = $"ویرایش {student.FullName}",
-                    Student = student
-                };
-
-                frmNewPerson.Show();
-                
+                frmStudent frmChangeData = new frmStudent(FillDgv,id);
+                frmChangeData.Show();
             }
+        }
+
+        private void dgvStudent_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            dgvStudent.Rows[e.RowIndex].Cells[row.Name].Value = e.RowIndex+1;
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            FillDgv();
         }
     }
 }

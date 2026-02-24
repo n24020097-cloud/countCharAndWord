@@ -16,7 +16,6 @@ namespace count_char_and_word
         public string StudentCode { get; set; }
         [DgvDisplayName("پایه تحصیلی")]
         public int  Grade { get; set; }
-
         public override string ToString()
         {
             return
